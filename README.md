@@ -327,64 +327,66 @@ En el escenario 2, el socio2 llamado "Esteban García de Castro Cantero" cuya su
 Relaciones obtenidas al aplicar las reglas de transformación del modelo conceptual al modelo relacional:
 
 ```text
-Socios(dni, nombre, apellidos, fecha_nacimiento, email, telefono, estado, saldo_sesiones)
-PK(dni)
+Socios(id, dni, nombre, apellidos, fecha_nacimiento, email, telefono, estado, saldo_sesiones)
+PK(id)
+AK(dni)
 AK(email)
 
-Subscripciones(id, dni_socio, tipo_plan, fecha_alta, fecha_prox_renov, estado_pago)
+Subscripciones(id, id_socio, tipo_plan, fecha_alta, fecha_prox_renov, estado_pago)
 PK(id)
-AK(dni_socio)
-FK(dni_socio)/Socios
+AK(id_socio)
+FK(id_socio)/Socios
 
 Salas(id, nombre, aforo_maximo)
 PK(id)
 
-Empleados(dni, nombre_completo, email, telefono, especialidad)
-PK(dni)
+Empleados(id, dni, nombre, apellidos, email, telefono, especialidad)
+PK(id)
+AK(dni)
 AK(email)
 
-Monitores(dni)
-PK(dni)
-FK(dni)/Empleados
+Monitores(id)
+PK(id)
+FK(id)/Empleados
 
-EntrenadoresPersonales(dni)
-PK(dni)
-FK(dni)/Empleados
+EntrenadoresPersonales(id)
+PK(id)
+FK(id)/Empleados
 
-ClasesDirigidas(id, id_sala, dni_monitor, actividad, fecha, hora_inicio, duracion_mins)
+ClasesDirigidas(id, id_sala, id_monitor, actividad, fecha, hora_inicio, duracion_mins)
 PK(id)
 FK(id_sala)/Salas
-FK(dni_monitor)/Monitores
+FK(id_monitor)/Monitores
 
-ReservasGrupales(id, dni_socio, id_clase, fecha_reserva, confirmacion_asistencia)
+ReservasGrupales(id, id_socio, id_clase, fecha_reserva, confirmacion_asistencia)
 PK(id)
-FK(dni_socio)/Socios
+FK(id_socio)/Socios
 FK(id_clase)/ClasesDirigidas
 
-Bonos(id, dni_socio, tipo, n_sesiones_incluidas, precio, fecha_adquisicion)
+Bonos(id, id_socio, tipo, n_sesiones_incluidas, precio, fecha_adquisicion)
 PK(id)
-FK(dni_socio)/Socios
+FK(id_socio)/Socios
 
-SesionesEntreno(id, dni_socio, dni_entrenador, fecha, hora_inicio, duracion, estado_cita)
+SesionesEntreno(id, id_socio, id_entrenador, fecha, hora_inicio, duracion, estado_cita)
 PK(id)
-FK(dni_socio)/Socios
-FK(dni_entrenador)/EntrenadoresPersonales
+FK(id_socio)/Socios
+FK(id_entrenador)/EntrenadoresPersonales
 
 Productos(id, nombre, categoria, precio_unitario, stock)
 PK(id)
 
-Ventas(id, dni_socio, id_producto, fecha_hora, cantidad, porcentaje_descuento, importe_total)
+Ventas(id, id_socio, id_producto, fecha_hora, cantidad, porcentaje_descuento, importe_total)
 PK(id)
-FK(dni_socio)/Socios
+FK(id_socio)/Socios
 FK(id_producto)/Productos
 
-DispensacionesBebida(id, dni_socio, tipo, volumen, fecha_hora)
+DispensacionesBebida(id, id_socio, tipo, volumen, fecha_hora)
 PK(id)
-FK(dni_socio)/Socios
+FK(id_socio)/Socios
 
-Accesos(id, dni_socio, codigo_qr, fecha_hora, acceso_permitido)
+Accesos(id, id_socio, codigo_qr, fecha_hora, acceso_permitido)
 PK(id)
-FK(dni_socio)/Socios
+FK(id_socio)/Socios
 ```
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
