@@ -332,7 +332,7 @@ PK(id)
 AK(dni)
 AK(email)
 
-Subscripciones(id, id_socio, tipo_plan, fecha_alta, fecha_prox_renov, estado_pago)
+Subscripciones(id, id_socio, tipo_plan, fecha_alta, estado_pago)
 PK(id)
 AK(id_socio)
 FK(id_socio)/Socios
