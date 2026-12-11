@@ -105,5 +105,151 @@ BEGIN
 	
 	RETURN v_puede_dispensar;
 END //
+	
+CREATE OR REPLACE PROCEDURE sp_registrar_socio_con_subscripcion(
+	p_dni VARCHAR(9),
+	p_nombre VARCHAR(50),
+	p_apellidos VARCHAR(100),
+	p_fecha_nacimiento DATE,
+	p_email VARCHAR(100),
+	p_telefono VARCHAR(15),
+	p_tipo_plan VARCHAR(20)
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Error al registrar el socio y su suscripción';
+	END;
+	
+	START TRANSACTION;
+		INSERT INTO Socios(dni, nombre, apellidos, fecha_nacimiento, email, telefono, estado, saldo_sesiones)
+		VALUES (p_dni, p_nombre, p_apellidos, p_fecha_nacimiento, p_email, p_telefono, 'ACTIVO', 0);
 		
+		INSERT INTO Subscripciones (dni_socio, tipo_plan, fecha_alta, fecha_prox_renov, estado_pago)
+		VALUES (p_dni, p_tipo_plan, CURDATE(), DATE_ADD(CURDATE(), INTERVAL 1 MONTH), 'PAGADO');
+	
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE sp_comprar_bono(
+	p_dni_socio VARCHAR(9),
+	p_tipo VARCHAR(50),
+	p_n_sesiones_incluidas INT,
+	p_precio DECIMAL(10, 2),
+	p_fecha_adiquisicion DATE
+	)
+BEGIN	
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Error al registrar la compra del bono';
+	END;
+	
+	START TRANSACTION;
+		INSERT INTO Bonos(dni_socio, tipo, n_sesiones_incluidas, precio, fecha_adquisicion)
+		VALUES (p_dni_socio, p_tipo, p_n_sesiones_incluidas, p_precio, CURDATE());
+	
+		UPDATE Socios 
+		SET saldo_sesiones = saldo_sesiones + p_n_sesiones_incluidas
+		WHERE dni = p_id_socio;
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE sp_validar_acceso_torno(
+	p_dni_socio VARCHAR(9),
+	p_codigo_qr VARCHAR(100))
+	
+BEGIN
+	
+	DECLARE v_estado VARCHAR(16);
+	DECLARE v_estado_pago VARCHAR(16);
+	DECLARE v_permitido BOOLEAN DEFAULT FALSE;
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	
+	BEGIN
+		ROLLBACK;
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Error al registrar el acceso';
+	END;
+	
+	START TRANSACTION;
+		SELECT estado INTO v_estado
+		FROM Socios
+		WHERE dni_socio = p_dni_socio;
+		
+		SELECT estado_pago INTO v_estado_pago
+		FROM Subscripciones
+		WHERE 
+		
+		IF v_estado_pago = 'PAGADO' AND v_estado = 'ACTIVO' THEN
+		SET v_permitido = TRUE;
+		INSERT INTO Accesos (dni_socio, codigo_qr, fecha_hora, acceso_permitido)
+		VALUES (p_dni_socio, p_codigo_qr, NOW(), v_permitido);
+		END IF
+		
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE sp_cancelar_sesion_entreno(
+	p_id_sesion INT)
+	
+BEGIN
+	
+	DECLARE v_estado_cita VARCHAR(16);
+	DECLARE v_dni_socio VARCHAR(9);
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	
+	BEGIN
+		ROLLBACK;
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Error al registrar el acceso';
+	END;
+	
+	START TRANSACTION;
+		SELECT dni_socio, estado_cita INTO v_dni_socio, v_estado_cita
+		FROM SesionesEntreno
+		WHERE p_id_sesion = id_sesion;
+		
+		IF v_estado_cita = 'PENDIENTE' THEN
+			UPDATE SesionesEntreno
+			SET estado_cita = 'CANCELADA'
+			WHERE p_id_sesion = id_sesion;
+			
+			UPDATE Socios
+			SET saldo_sesiones = saldo_sesiones + 1
+			WHERE dni_socio = v_dni_socio;
+		
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Solo se pueden cancelar citas pendientes';
+		END IF;
+		
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE sp_renovar_subscripcion(
+	p_dni_socio VARCHAR(9))
+	
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	
+	BEGIN
+		ROLLBACK;
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Error al renovar la subscripción';
+	END;
+	
+	START TRANSACTION;
+		UPDATE Subscripciones
+		SET estado_pago = 'PAGADO'
+		WHERE dni_socio = p_dni_socio;
+		
+		UPDATE Subscripciones
+		SET fecha_prox_renov = DATE_ADD(CURDATE(), INTERVAL 1 MONTH)
+		WHERE dni_socio = p_dni_socio;
+		
+		UPDATE Socios
+		SET estado = 'ACTIVO'
+		WHERE dni = p_dni_socio;
+		
+	COMMIT;
+END //
+	
 DELIMITER ;
