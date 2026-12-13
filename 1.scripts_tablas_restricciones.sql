@@ -38,6 +38,7 @@ CREATE TABLE Subscripciones (
     id_socio INT NOT NULL,
     tipo_plan ENUM('BASICO', 'ULTIMATE') NOT NULL,
     fecha_alta DATE NOT NULL,
+    fecha_prox_renov DATE NOT NULL,
     estado_pago ENUM('PENDIENTE', 'PAGADO', 'VENCIDO') NOT NULL,
     CONSTRAINT pk_subscripciones PRIMARY KEY (id), -- CONST-01
     CONSTRAINT uq_sub_socio UNIQUE (id_socio), -- CONST-03
