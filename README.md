@@ -531,6 +531,8 @@ Matriz de trazabilidad entre los elementos del Modelo Conceptual (Entidades, Aso
     *   **CONST-24 (`chk_prod_stock`, `chk_prod_precio`):** `CHECK (stock >= 0)` y `CHECK (precio_unitario > 0)` en `Productos`.
     *   **CONST-25 (`chk_venta_cant`, `chk_venta_dto`):** `CHECK (cantidad > 0)` y `CHECK (porcentaje_descuento BETWEEN 0 AND 100)` en `Ventas`.
     *   **CONST-26 (`chk_disp_vol`):** `CHECK (volumen > 0)` en `DispensacionesBebida`.
+    *   **CONST-27:** Restricción `UNIQUE` sobre `Socios(dni)`.
+    *   **CONST-28:** Restricción `UNIQUE` sobre `Empleados(dni)`.
 
 ## 9. Scripts
 
