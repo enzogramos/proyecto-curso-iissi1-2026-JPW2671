@@ -139,7 +139,7 @@ para conocer los límites de capacidad de los espacios donde se imparte cada dis
 #### R.F.09. Consulta de facturación y cantidad de bonos vendidos por modalidad
 
 Como Administrador
-quiero consultar el número total de bonos adquiridos y el importe total recaudado agrupado por cada tipo de bono de entrenamiento personal
+quiero consultar el número total de bonos adquiridos y el importe total recaudado agrupado por cada  de bono de entrenamiento personal
 para llevar el control contable de los servicios contratados fuera de la cuota mensual.
 
 #### R.F.10. Consulta de duración media, mínima y máxima de sesiones por entrenador
@@ -327,9 +327,9 @@ En el escenario 2, el socio2 llamado "Esteban García de Castro Cantero" cuya su
 Relaciones obtenidas al aplicar las reglas de transformación del modelo conceptual al modelo relacional:
 
 ```text
-Socios(id, , nombre, apellidos, fecha_nacimiento, email, telefono, estado, saldo_sesiones)
+Socios(id, dni, nombre, apellidos, fecha_nacimiento, email, telefono, estado, saldo_sesiones)
 PK(id)
-AK()
+AK(dni)
 AK(email)
 
 Subscripciones(id, id_socio, tipo_plan, fecha_alta, estado_pago)
@@ -363,7 +363,7 @@ PK(id)
 FK(id_socio)/Socios
 FK(id_clase)/ClasesDirigidas
 
-Bonos(id, id_socio, tipo, n_sesiones_incluidas, precio, fecha_adquisicion)
+Bonos(id, id_socio, n_sesiones_incluidas, precio, fecha_adquisicion)
 PK(id)
 FK(id_socio)/Socios
 
