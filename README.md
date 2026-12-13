@@ -327,9 +327,9 @@ En el escenario 2, el socio2 llamado "Esteban García de Castro Cantero" cuya su
 Relaciones obtenidas al aplicar las reglas de transformación del modelo conceptual al modelo relacional:
 
 ```text
-Socios(id, dni, nombre, apellidos, fecha_nacimiento, email, telefono, estado, saldo_sesiones)
+Socios(id, , nombre, apellidos, fecha_nacimiento, email, telefono, estado, saldo_sesiones)
 PK(id)
-AK(dni)
+AK()
 AK(email)
 
 Subscripciones(id, id_socio, tipo_plan, fecha_alta, estado_pago)
@@ -507,22 +507,22 @@ Matriz de trazabilidad entre los elementos del Modelo Conceptual (Entidades, Aso
 *   **Constraints declarativas (`PRIMARY KEY`, `UNIQUE`, `FOREIGN KEY`, `CHECK`):**
     *   **CONST-01:** Claves Primarias (`PRIMARY KEY`) de las 14 tablas del modelo relacional.
     *   **CONST-02:** Restricción `UNIQUE` sobre `Socios(email)`.
-    *   **CONST-03:** Restricción `UNIQUE` sobre `Subscripciones(dni_socio)` para garantizar la cardinalidad `1:1`.
+    *   **CONST-03:** Restricción `UNIQUE` sobre `Subscripciones(id_socio)` para garantizar la cardinalidad `1:1`.
     *   **CONST-04:** Restricción `UNIQUE` sobre `Empleados(email)`.
-    *   **CONST-05 (`fk_sub_socio`):** Clave Ajena de `Subscripciones(dni_socio)` referenciando a `Socios(dni)`.
-    *   **CONST-06 (`fk_mon_emp`):** Clave Ajena de `Monitores(dni)` referenciando a `Empleados(dni)` (jerarquía).
-    *   **CONST-07 (`fk_ent_emp`):** Clave Ajena de `EntrenadoresPersonales(dni)` referenciando a `Empleados(dni)` (jerarquía).
+    *   **CONST-05 (`fk_sub_socio`):** Clave Ajena de `Subscripciones(id_socio)` referenciando a `Socios(id)`.
+    *   **CONST-06 (`fk_mon_emp`):** Clave Ajena de `Monitores(id_empleado)` referenciando a `Empleados(id)` (jerarquía).
+    *   **CONST-07 (`fk_ent_emp`):** Clave Ajena de `EntrenadoresPersonales(id_empleado)` referenciando a `Empleados(id)` (jerarquía).
     *   **CONST-08 (`fk_clase_sala`):** Clave Ajena de `ClasesDirigidas(id_sala)` referenciando a `Salas(id)`.
-    *   **CONST-09 (`fk_clase_mon`):** Clave Ajena de `ClasesDirigidas(dni_monitor)` referenciando a `Monitores(dni)`.
-    *   **CONST-10 (`fk_res_socio`):** Clave Ajena de `(dni_socio)` referenciando a `Socios(dni)`.
+    *   **CONST-09 (`fk_clase_mon`):** Clave Ajena de `ClasesDirigidas(id_monitor)` referenciando a `Monitores(id)`.
+    *   **CONST-10 (`fk_res_socio`):** Clave Ajena de `(id_socio)` referenciando a `Socios(id)`.
     *   **CONST-11 (`fk_res_clase`):** Clave Ajena de `(id_clase)` referenciando a `ClasesDirigidas(id)`.
-    *   **CONST-12 (`fk_bono_socio`):** Clave Ajena de `Bonos(dni_socio)` referenciando a `Socios(dni)`.
-    *   **CONST-13 (`fk_ses_socio`):** Clave Ajena de `SesionesEntreno(dni_socio)` referenciando a `Socios(dni)`.
-    *   **CONST-14 (`fk_ses_ent`):** Clave Ajena de `SesionesEntreno(dni_entrenador)` referenciando a `EntrenadoresPersonales(dni)`.
-    *   **CONST-15 (`fk_venta_socio`):** Clave Ajena de `Ventas(dni_socio)` referenciando a `Socios(dni)`.
+    *   **CONST-12 (`fk_bono_socio`):** Clave Ajena de `Bonos(id_socio)` referenciando a `Socios(id)`.
+    *   **CONST-13 (`fk_ses_socio`):** Clave Ajena de `SesionesEntreno(id_socio)` referenciando a `Socios(id)`.
+    *   **CONST-14 (`fk_ses_ent`):** Clave Ajena de `SesionesEntreno(id_entrenador)` referenciando a `EntrenadoresPersonales(id)`.
+    *   **CONST-15 (`fk_venta_socio`):** Clave Ajena de `Ventas(id_socio)` referenciando a `Socios(id)`.
     *   **CONST-16 (`fk_venta_prod`):** Clave Ajena de `Ventas(id_producto)` referenciando a `Productos(id)`.
-    *   **CONST-17 (`fk_disp_socio`):** Clave Ajena de `DispensacionesBebida(dni_socio)` referenciando a `Socios(dni)`.
-    *   **CONST-18 (`fk_acc_socio`):** Clave Ajena de `Accesos(dni_socio)` referenciando a `Socios(dni)`.
+    *   **CONST-17 (`fk_disp_socio`):** Clave Ajena de `DispensacionesBebida(id_socio)` referenciando a `Socios(id)`.
+    *   **CONST-18 (`fk_acc_socio`):** Clave Ajena de `Accesos(id_socio)` referenciando a `Socios(id)`.
     *   **CONST-19 (`chk_saldo_sesiones`):** `CHECK (saldo_sesiones >= 0)` en `Socios`.
     *   **CONST-20 (`chk_aforo_sala`):** `CHECK (aforo_maximo > 0)` en `Salas`.
     *   **CONST-21 (`chk_duracion_clase`):** `CHECK (duracion_mins > 0)` en `ClasesDirigidas`.
