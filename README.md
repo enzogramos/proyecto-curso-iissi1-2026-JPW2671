@@ -345,20 +345,20 @@ PK(id)
 AK(dni)
 AK(email)
 
-Monitores(id)
-PK(id)
-FK(id)/Empleados
+Monitores(id_empleado)
+PK(id_empleado)
+FK(id_empleado)/Empleados
 
-EntrenadoresPersonales(id)
-PK(id)
-FK(id)/Empleados
+EntrenadoresPersonales(id_empleado)
+PK(id_empleado)
+FK(id_empleado)/Empleados
 
 ClasesDirigidas(id, id_sala, id_monitor, actividad, fecha, hora_inicio, duracion_mins)
 PK(id)
 FK(id_sala)/Salas
 FK(id_monitor)/Monitores
 
-ReservasGrupales(id, id_socio, id_clase, fecha_reserva, confirmacion_asistencia)
+Reservas(id, id_socio, id_clase, fecha_reserva, confirmacion_asistencia)
 PK(id)
 FK(id_socio)/Socios
 FK(id_clase)/ClasesDirigidas
@@ -367,10 +367,10 @@ Bonos(id, id_socio, tipo, n_sesiones_incluidas, precio, fecha_adquisicion)
 PK(id)
 FK(id_socio)/Socios
 
-SesionesEntreno(id, id_socio, id_entrenador, fecha, hora_inicio, duracion, estado_cita)
+SesionesEntreno(id, id_socio, id_empleado, fecha, hora_inicio, duracion, estado_cita)
 PK(id)
 FK(id_socio)/Socios
-FK(id_entrenador)/EntrenadoresPersonales
+FK(id_empleado)/EntrenadoresPersonales
 
 Productos(id, nombre, categoria, precio_unitario, stock)
 PK(id)
@@ -394,13 +394,13 @@ FK(id_socio)/Socios
 En el modelo conceptual se identificó una jerarquía donde la clase **Empleado** actúa como superclase, teniendo como subclases a **Monitor** y **Entrenador Personal**.
 Esta jerarquía se clasifica lógicamente como:
 *   **Disjunta:** Un empleado ejerce un solo rol principal a efectos de impartición de clases o sesiones, no mezclando las competencias de Monitor y Entrenador Personal simultáneamente en el sistema.
-*   **Total:** Todo empleado deportivo registrado en este subsistema debe pertenecer obligatoriamente a una de estas dos categorías operativas.
+*   **Completa:** Todo empleado deportivo registrado en este subsistema debe pertenecer obligatoriamente a una de estas dos categorías operativas.
 
 **Estrategia adoptada:**
-Para su transformación al modelo relacional se ha optado por la estrategia de tres tablas (mantener la superclase y las subclases vinculadas mediante Clave Ajena). Se crea la tabla padre **Empleado** con los atributos comunes (**dni**, **nombre_completo**, **email**, **telefono**, **especialidad**), y dos tablas hijas **Monitor** y **EntrenadorPersonal** cuya única columna es su Clave Primaria (**dni**), que actúa simultáneamente como Clave Ajena referenciando a **Empleado**.
+Para su transformación al modelo relacional se ha optado por la estrategia de tres tablas (mantener la superclase y las subclases vinculadas mediante Clave Ajena). Se crea la tabla padre **Empleado** con los atributos comunes (**id**, **dni**, **nombre_completo**, **email**, **telefono**, **especialidad**), y dos tablas hijas **Monitor** y **EntrenadorPersonal** cuya única columna es su Clave Primaria (**id_empleado**), que actúa simultáneamente como Clave Ajena referenciando a **Empleado**.
 
 **Justificación de la elección:**
-Aunque esta opción requiere realizar operaciones **JOIN** en las consultas para obtener los datos personales de un monitor o entrenador, se ha elegido frente a la opción de una única tabla global porque **garantiza la integridad referencial de forma nativa en SQL**. En el modelo conceptual, las asociaciones **imparte** salen específicamente de las clases hijas (**Monitor** hacia **ClaseDirigida** y **EntrenadorPersonal** hacia **SesionEntreno**). Al separar las subclases en tablas propias, las Claves Ajenas **dni_monitor** y **dni_entrenador** apuntan estrictamente a la tabla que les corresponde, evitando que se pueda asignar un Monitor a un entrenamiento personal (o viceversa) sin necesidad de programar *triggers* adicionales de validación de rol.
+Aunque esta opción requiere realizar operaciones **JOIN** en las consultas para obtener los datos personales de un monitor o entrenador, se ha elegido frente a la opción de una única tabla global porque **garantiza la integridad referencial de forma nativa en SQL**. En el modelo conceptual, las asociaciones **imparte** salen específicamente de las clases hijas (**Monitor** hacia **ClaseDirigida** y **EntrenadorPersonal** hacia **SesionEntreno**). Al separar las subclases en tablas propias, las Claves Ajenas **id_monitor** y **id_entrenador** apuntan estrictamente a la tabla que les corresponde, evitando que se pueda asignar un Monitor a un entrenamiento personal (o viceversa) sin necesidad de programar *triggers* adicionales de validación de rol.
 
 
 ## 8. Matriz de trazabilidad MC/SQL (opcional)
@@ -475,7 +475,7 @@ Matriz de trazabilidad entre los elementos del Modelo Conceptual (Entidades, Aso
     *   **TABLA-05:** `Monitores`
     *   **TABLA-06:** `EntrenadoresPersonales`
     *   **TABLA-07:** `ClasesDirigidas`
-    *   **TABLA-08:** `ReservasGrupales`
+    *   **TABLA-08:** `Reservas`
     *   **TABLA-09:** `Bonos`
     *   **TABLA-10:** `SesionesEntreno`
     *   **TABLA-11:** `Productos`
@@ -494,7 +494,7 @@ Matriz de trazabilidad entre los elementos del Modelo Conceptual (Entidades, Aso
     *   **FUNC-01 (`fn_saldo_sesiones_socio`):** Devuelve el saldo actual de sesiones de entrenamiento personal de un socio.
     *   **FUNC-02 (`fn_calcular_precio_final`):** Calcula el importe final de una compra aplicando el 15% de descuento si el socio tiene Plan Ultimate pagado.
     *   **FUNC-03 (`fn_plazas_disponibles_clase`):** Calcula las plazas libres restantes de una clase dirigida según el aforo de su sala.
-    *   **FUNC-04 (`fn_reservas_semanales_socio`):** Devuelve el número de reservas grupales activas de un socio en una semana natural.
+    *   **FUNC-04 (`fn_reservas_semanales_socio`):** Devuelve el número de reservas activas de un socio en una semana natural.
     *   **FUNC-05 (`fn_puede_dispensar_bebida`):** Comprueba si un socio cumple el plan y el margen de 45 minutos para usar la máquina de bebidas.
 
 *   **Procedimientos almacenados (`CREATE PROCEDURE`):**
@@ -514,8 +514,8 @@ Matriz de trazabilidad entre los elementos del Modelo Conceptual (Entidades, Aso
     *   **CONST-07 (`fk_ent_emp`):** Clave Ajena de `EntrenadoresPersonales(dni)` referenciando a `Empleados(dni)` (jerarquía).
     *   **CONST-08 (`fk_clase_sala`):** Clave Ajena de `ClasesDirigidas(id_sala)` referenciando a `Salas(id)`.
     *   **CONST-09 (`fk_clase_mon`):** Clave Ajena de `ClasesDirigidas(dni_monitor)` referenciando a `Monitores(dni)`.
-    *   **CONST-10 (`fk_res_socio`):** Clave Ajena de `ReservasGrupales(dni_socio)` referenciando a `Socios(dni)`.
-    *   **CONST-11 (`fk_res_clase`):** Clave Ajena de `ReservasGrupales(id_clase)` referenciando a `ClasesDirigidas(id)`.
+    *   **CONST-10 (`fk_res_socio`):** Clave Ajena de `(dni_socio)` referenciando a `Socios(dni)`.
+    *   **CONST-11 (`fk_res_clase`):** Clave Ajena de `(id_clase)` referenciando a `ClasesDirigidas(id)`.
     *   **CONST-12 (`fk_bono_socio`):** Clave Ajena de `Bonos(dni_socio)` referenciando a `Socios(dni)`.
     *   **CONST-13 (`fk_ses_socio`):** Clave Ajena de `SesionesEntreno(dni_socio)` referenciando a `Socios(dni)`.
     *   **CONST-14 (`fk_ses_ent`):** Clave Ajena de `SesionesEntreno(dni_entrenador)` referenciando a `EntrenadoresPersonales(dni)`.
