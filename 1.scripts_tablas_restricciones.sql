@@ -2,6 +2,21 @@
 -- Script de creacion de tablas de FitUS
 -- =====================================================================
 
+DROP TABLE IF EXISTS Accesos;
+DROP TABLE IF EXISTS DispensacionesBebida;
+DROP TABLE IF EXISTS Ventas;
+DROP TABLE IF EXISTS Productos;
+DROP TABLE IF EXISTS SesionesEntreno;
+DROP TABLE IF EXISTS Bonos;
+DROP TABLE IF EXISTS Reservas;
+DROP TABLE IF EXISTS ClasesDirigidas;
+DROP TABLE IF EXISTS EntrenadoresPersonales;
+DROP TABLE IF EXISTS Monitores;
+DROP TABLE IF EXISTS Empleados;
+DROP TABLE IF EXISTS Salas;
+DROP TABLE IF EXISTS Subscripciones;
+DROP TABLE IF EXISTS Socios;
+
 CREATE TABLE Socios (
     id INT NOT NULL AUTO_INCREMENT,
     dni VARCHAR(9) NOT NULL,
@@ -10,7 +25,7 @@ CREATE TABLE Socios (
     fecha_nacimiento DATE NOT NULL,
     email VARCHAR(100) NOT NULL,
     telefono VARCHAR(15),
-    estado VARCHAR(20) NOT NULL,
+    estado ENUM('ACTIVO', 'SUSPENDIDO', 'INACTIVO') NOT NULL,
     saldo_sesiones INT DEFAULT 0 NOT NULL,
     CONSTRAINT pk_socios PRIMARY KEY (id), -- CONST-01
     CONSTRAINT uq_socios_dni UNIQUE (dni), -- CONST-27
@@ -21,9 +36,9 @@ CREATE TABLE Socios (
 CREATE TABLE Subscripciones (
     id INT NOT NULL AUTO_INCREMENT,
     id_socio INT NOT NULL,
-    tipo_plan VARCHAR(30) NOT NULL,
+    tipo_plan ENUM('BASICO', 'ULTIMATE') NOT NULL,
     fecha_alta DATE NOT NULL,
-    estado_pago VARCHAR(20) NOT NULL,
+    estado_pago ENUM('PENDIENTE', 'PAGADO', 'VENCIDO') NOT NULL,
     CONSTRAINT pk_subscripciones PRIMARY KEY (id), -- CONST-01
     CONSTRAINT uq_sub_socio UNIQUE (id_socio), -- CONST-03
     CONSTRAINT fk_sub_socio FOREIGN KEY (id_socio)
@@ -44,8 +59,8 @@ CREATE TABLE Empleados (
     nombre VARCHAR(50) NOT NULL,
     apellidos VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL,
-    telefono VARCHAR(15),
-    especialidad VARCHAR(50),
+    telefono VARCHAR(15) NOT NULL,
+    especialidad ENUM('ZUMBA', 'AEROBIC', 'CROSSFIT') NOT NULL,
     CONSTRAINT pk_empleados PRIMARY KEY (id), -- CONST-01
     CONSTRAINT uq_empleados_dni UNIQUE (dni), -- CONST-28
     CONSTRAINT uq_empleados_email UNIQUE (email) -- CONST-04
@@ -69,7 +84,7 @@ CREATE TABLE ClasesDirigidas (
     id INT NOT NULL AUTO_INCREMENT,
     id_sala INT NOT NULL,
     id_monitor INT NOT NULL,
-    actividad VARCHAR(50) NOT NULL,
+    actividad ENUM('ZUMBA', 'AEROBIC', 'CROSSFIT') NOT NULL,
     fecha DATE NOT NULL,
     hora_inicio TIME NOT NULL,
     duracion_mins INT NOT NULL,
@@ -114,7 +129,7 @@ CREATE TABLE SesionesEntreno (
     fecha DATE NOT NULL,
     hora_inicio TIME NOT NULL,
     duracion INT NOT NULL, -- en minutos
-    estado_cita VARCHAR(20) NOT NULL,
+    estado_cita ENUM('PENDIENTE', 'REALIZADA', 'CANCELADA', 'NO_PRESENTADO') NOT NULL,
     CONSTRAINT pk_sesiones PRIMARY KEY (id), -- CONST-01
     CONSTRAINT fk_ses_socio FOREIGN KEY (id_socio)
         REFERENCES Socios (id), -- CONST-13
@@ -140,7 +155,7 @@ CREATE TABLE Ventas (
     id_producto INT NOT NULL,
     fecha_hora DATETIME NOT NULL,
     cantidad INT NOT NULL,
-    porcentaje_descuento DECIMAL(5,2) DEFAULT 0 NOT NULL,
+    porcentaje_descuento INT DEFAULT 0 NOT NULL,
     importe_total DECIMAL(10,2) NOT NULL,
     CONSTRAINT pk_ventas PRIMARY KEY (id), -- CONST-01
     CONSTRAINT fk_venta_socio FOREIGN KEY (id_socio)
@@ -155,7 +170,7 @@ CREATE TABLE Ventas (
 CREATE TABLE DispensacionesBebida (
     id INT NOT NULL AUTO_INCREMENT,
     id_socio INT NOT NULL,
-    tipo VARCHAR(30) NOT NULL,
+    tipo ENUM('AGUA', 'COCO', 'FRUTOS DEL BOSQUE', 'ENERGIZANTE') NOT NULL,
     volumen DECIMAL(6,2) NOT NULL,
     fecha_hora DATETIME NOT NULL,
     CONSTRAINT pk_dispensaciones PRIMARY KEY (id), -- CONST-01
