@@ -283,14 +283,14 @@ https://drive.google.com/file/d/1xqYe42Rq_TU5eI3tI13Bi_d36Bu6KfC_/view?usp=shari
 En el primer escenario, el socio1 llamado Aurelio Fernández Páyez cuya suscripción es la suscripción básica y activa compra un bono llamado bono1 de 5 clases para realizar una reserva grupal para la fecha 10 / 11 / 2026 y confirma su asistencia. Esa reserva lleva a cabo una clase dirigida de "ZUMBA" a las 11:00 de la mañana y durará 90 minutos.
 La clase se impartirá en la sala 3B con id = 1 que tiene un aforo máximo de 20 personas. Un empleado (empleado1) llamado Roberto Torres Odero impartirá la clase como monitor de la clase dirigida.
 
-<img width="623" height="888" alt="imagen" src="https://github.com/user-attachments/assets/3227a193-b83e-49a2-bce1-a973119e8fb3" />
-
+<img width="562" height="792" alt="imagen" src="https://github.com/user-attachments/assets/34b5e791-4c36-4f77-acac-114b53e75940" />
 
 #### Escenario 2: Compra de un producto
 
-En el escenario 2, el socio2 llamado "Esteban García de Castro Cantero" cuya suscripción es la ULTIMATE y está activa realiza un acceso al gimnasio por medio del código QR periódico que proporciona el gimnasio para ello. Permite el acceso ya que no hay ninguna anomalía en el estado de la suscripción o del pago para el día 3 / 11 / 2026. El socio quiere adquirir un producto para el cual consume una venta, por la cantidad de 2 y con un importe total de 17€. Se le aplica un descuento del 15% por su plan de suscripción ULTIMATE. La venta contiene un producto con id = 1, concretamente es creatina de 500g de la categoría de suplementos y tiene un precio unitario de 10€. La compra se puede autorizar porque hay suficiente stock en la tienda / almacén.
+En el escenario 2, el socio2 llamado "Esteban García de Castro Cantero" cuya suscripción es la ULTIMATE y está activa realiza un acceso al gimnasio por medio del código QR periódico que proporciona el gimnasio para ello. Permite el acceso ya que no hay ninguna anomalía en el estado de la suscripción o del pago para el día 3 / 11 / 2026. El socio quiere adquirir un producto para el cual consume una venta, por la cantidad de 2 y con un importe total de 17€. Se le aplica un descuento del 15% por su plan de suscripción ULTIMATE. La venta contiene un producto con id = 1, concretamente es creatina de 500g de la categoría de suplementos y tiene un precio unitario de 10€. La compra se puede autorizar porque hay suficiente stock en la tienda / almacén. Reserva una sesion de entreno con el entrenador personal "Jose Antonio" sin problema ya que tiene saldo de sesiones suficiente
 
-<img width="1043" height="727" alt="imagen" src="https://github.com/user-attachments/assets/387a45f9-5b87-43f3-8052-e48d5bc393bb" />
+<img width="1052" height="837" alt="imagen" src="https://github.com/user-attachments/assets/ebfac930-09f5-428a-8f53-184c0a042668" />
+
 
 
 
