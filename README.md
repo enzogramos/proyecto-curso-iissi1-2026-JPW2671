@@ -485,7 +485,7 @@ Matriz de trazabilidad entre los elementos del Modelo Conceptual (Entidades, Aso
 
 *   **Triggers (`CREATE TRIGGER`):**
     *   **TRIG-01 (`trg_limite_reservas_semanales`):** Verifica que el socio esté activo y limita a 2 reservas semanales activas a los socios con Plan Básico (`R.N.01`).
-    *   **TRIG-02 (`trg_control_aforo_clase`):** Comprueba que el número de inscritos no supere el aforo máximo de la sala antes de insertar una reserva grupal (`R.N.02`).
+    *   **TRIG-02 (`trg_control_aforo_clase`):** Comprueba que el número de inscritos no supere el aforo máximo de la sala antes de insertar una reserva (`R.N.02`).
     *   **TRIG-03 (`trg_restriccion_bebidas`):** Valida que el socio tenga Plan Ultimate activo/pagado y hayan pasado al menos 45 minutos desde su última dispensación (`R.N.03`).
     *   **TRIG-04 (`trg_venta_tienda_stock_descuento`):** Comprueba stock suficiente, aplica el 15% de descuento a socios Ultimate, calcula el importe total y descuenta el stock (`R.N.04`).
     *   **TRIG-05 (`trg_reserva_sesion_personal`):** Valida saldo positivo de sesiones, evita solapamientos horarios del entrenador y descuenta 1 sesión del saldo del socio (`R.N.05`).
