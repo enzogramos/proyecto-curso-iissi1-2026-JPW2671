@@ -1,9 +1,9 @@
 -- =====================================================================
--- SCRIPT DE CONSULTAS (R.F.01 - R.F.10) Y CURSORES FitUS
+-- SCRIPT DE CONSULTAS (R.F.01 - R.F.10) Y CURSORES (FitUS)
 -- =====================================================================
 
 -- R.F.01. Consulta de recaudación total en tienda por categoría de producto
-SELECT p.categoria, SUM (v.importe_total) AS recaudacion_total
+SELECT p.categoria, SUM(v.importe_total) AS recaudacion_total
 FROM Productos p
 INNER JOIN Ventas v ON p.id = v.id_producto
 GROUP BY p.categoria
@@ -16,9 +16,9 @@ GROUP BY tipo_plan;
 
 -- R.F.03. Consulta de asistencia media por actividad en clases dirigidas
 -- (Requiere subconsulta: primero contamos asistentes por clase y luego hacemos la media por actividad)
-SELECT actividad, AVG(num_asistencia) AS asistencia_media
+SELECT actividad, AVG(num_asistencias) AS asistencia_media
 FROM(
-	SELECT c.id, c.actividad COUNT(r.id) AS num_asistencias
+	SELECT c.id, c.actividad, COUNT(r.id) AS num_asistencias
 	FROM ClasesDirigidas c
 	LEFT JOIN reservas r ON c.id = r.id_clase AND r.confirmacion_asistencia = TRUE
 	GROUP BY c.id, c.actividad
@@ -43,18 +43,18 @@ GROUP BY e.id, e.dni, e.nombre, e.apellidos;
 -- R.F.06. Consulta del gasto total y gasto medio en tienda por socio
 SELECT s.id AS id_socio, s.dni, s.nombre, s.apellidos,
 	SUM(v.importe_total) AS gasto_total,
-	AVG(v.importe_total) AS gasto_medio,
+	AVG(v.importe_total) AS gasto_medio
 FROM Socios s
 INNER JOIN Ventas v ON s.id=v.id_socio
-GROUP BY s.id, s.dni, s.nombre, s.apellidos,
+GROUP BY s.id, s.dni, s.nombre, s.apellidos
 ORDER BY gasto_total DESC;
 
 -- R.F.07. Consulta de consumo total de bebidas isotónicas por socio (Plan Ultimate)
 SELECT s.id AS id_socio, s.dni, s.nombre, s.apellidos,
-	COUNT (d.id) AS total_dispensaciones,
+	COUNT(d.id) AS total_dispensaciones,
 	IFNULL(SUM(d.volumen),0) AS volumen_total_ml
 FROM Socios s
-INNER JOIN Subscripciones sub ON d.id_socio = s.id
+INNER JOIN Subscripciones sub ON sub.id_socio = s.id
 LEFT JOIN DispensacionesBebida d ON s.id=d.id_socio
 WHERE sub.tipo_plan='ULTIMATE'
 GROUP BY s.id,s.dni,s.nombre,s.apellidos;
@@ -72,8 +72,8 @@ GROUP BY c.actividad;
 SELECT b.n_sesiones_incluidas, 
 	COUNT(*) AS bonos_vendidos,
 	SUM(b.precio) AS importe_total_recaudado
-FROM Bonos
-GROUP BY b.n_sesiones_incluidas,
+FROM bonos b
+GROUP BY b.n_sesiones_incluidas
 ORDER BY b.n_sesiones_incluidas ASC;
 
 -- R.F.10. Consulta de duración media, mínima y máxima de sesiones por entrenador (agrupadas por socio entrenado)
