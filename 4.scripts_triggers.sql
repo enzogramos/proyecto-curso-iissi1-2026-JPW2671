@@ -164,9 +164,9 @@ BEGIN
 END//
 DELIMITER ;
 
--- ===================
+-- =====================================================================
 -- Pruebas Triggers
--- ===================
+-- =====================================================================
 -- TRIG-01 (socio BASICO con 2 reservas en la semana):
 -- INSERT INTO Reservas (id_socio, id_clase, fecha_reserva, confirmacion_asistencia)
 --   VALUES (2, 10, '2026-12-14 12:00:00', FALSE);
