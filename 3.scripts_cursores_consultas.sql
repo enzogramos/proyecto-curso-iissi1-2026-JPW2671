@@ -78,10 +78,21 @@ ORDER BY b.n_sesiones_incluidas ASC;
 
 -- R.F.10. Consulta de duración media, mínima y máxima de sesiones por entrenador (agrupadas por socio entrenado)
 SELECT e.id AS id_entrenador, e.nombre AS nombre_entrenador, e.apellidos AS apellidos_entrenador, so.id AS id_socio, so.nombre AS nombre_socio, so.apellidos AS apellidos_socio,
-	AVG (se.duracion) AS duracion_media_mins,
+	AVG(se.duracion) AS duracion_media_mins,
 	MIN(se.duracion) AS duracion_minima_mins,
 	MAX(se.duracion) AS duracion_maxima_mins
 FROM SesionesEntreno se
 INNER JOIN empleados e ON se.id_empleado=e.id
 INNER JOIN socios so ON  se.id_socio=so.id
 GROUP BY e.id,e.nombre,e.apellidos,so.id,so.nombre,so.apellidos;
+
+-- Consulta extra para having: Producto/s más vendido/s en unidades
+SELECT p.id, p.nombre, SUM(v.cantidad) AS total_unidades
+FROM Productos p
+INNER JOIN Ventas v ON p.id = v.id_producto
+GROUP BY p.id, p.nombre
+HAVING SUM(v.cantidad) >= ALL (
+    SELECT SUM(v2.cantidad)
+    FROM Ventas v2
+    GROUP BY v2.id_producto
+);
