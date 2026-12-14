@@ -109,7 +109,7 @@ BEGIN
 	WHERE id = NEW.id_producto;
 	
 	IF NEW.cantidad > v_stock THEN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No queda stock del producto.';
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No hay stock suficiente del producto.';
 	END IF;
 	
 	SELECT tipo_plan INTO v_tipoPlan
@@ -164,3 +164,30 @@ BEGIN
 END//
 DELIMITER ;
 
+-- ===================
+-- Pruebas Triggers
+-- ===================
+-- TRIG-01 (socio BASICO con 2 reservas en la semana):
+-- INSERT INTO Reservas (id_socio, id_clase, fecha_reserva, confirmacion_asistencia)
+--   VALUES (2, 10, '2026-12-14 12:00:00', FALSE);
+-- TRIG-01 (socio suspendido):
+-- INSERT INTO Reservas (id_socio, id_clase, fecha_reserva, confirmacion_asistencia)
+--   VALUES (8, 7, '2026-12-14 12:00:00', FALSE);
+-- TRIG-02 (clase 9 ya completa):
+-- INSERT INTO Reservas (id_socio, id_clase, fecha_reserva, confirmacion_asistencia)
+--   VALUES (9, 9, '2026-12-14 16:00:00', FALSE);
+-- TRIG-03 (plan con pago PENDIENTE):
+-- INSERT INTO DispensacionesBebida (id_socio, tipo, volumen, fecha_hora)
+--   VALUES (5, 'AGUA', 500.00, '2026-12-14 10:00:00');
+-- TRIG-03 (menos de 45 minutos desde la ultima dispensacion):
+-- INSERT INTO DispensacionesBebida (id_socio, tipo, volumen, fecha_hora)
+--   VALUES (1, 'AGUA', 500.00, '2026-12-05 17:20:00');
+-- TRIG-04 (stock insuficiente):
+-- INSERT INTO Ventas (id_socio, id_producto, fecha_hora, cantidad, porcentaje_descuento, importe_total)
+--   VALUES (1, 9, '2026-12-14 12:00:00', 100, 0, 0.00);
+-- TRIG-05 (saldo de sesiones = 0):
+-- INSERT INTO SesionesEntreno (id_socio, id_empleado, fecha, hora_inicio, duracion, estado_cita)
+--   VALUES (5, 5, '2026-12-23', '10:00:00', 60, 'PENDIENTE');
+-- TRIG-05 (solapamiento con la sesion del entrenador 5 el 18/12 a las 10:00):
+-- INSERT INTO SesionesEntreno (id_socio, id_empleado, fecha, hora_inicio, duracion, estado_cita)
+--   VALUES (3, 5, '2026-12-18', '10:30:00', 45, 'PENDIENTE');
