@@ -175,7 +175,7 @@ INSERT INTO Bonos (id, id_socio, n_sesiones_incluidas, precio, fecha_adquisicion
 INSERT INTO SesionesEntreno (id_socio, id_empleado, fecha, hora_inicio, duracion, estado_cita) VALUES
 (1,  5, '2026-10-05', '10:00:00', 60, 'REALIZADA'),
 (1,  5, '2026-10-12', '10:00:00', 60, 'REALIZADA'),
-(3,  5, '2026-10-12', '11:00:00', 60, 'REALIZADA'),      -- empieza justo al acabar la anterior (sin solape)
+(3,  5, '2026-10-12', '11:00:00', 60, 'REALIZADA'),
 (7,  7, '2026-10-20', '19:00:00', 60, 'REALIZADA'),
 (9,  6, '2026-10-22', '16:00:00', 45, 'REALIZADA'),
 (1,  6, '2026-11-03', '18:00:00', 45, 'NO_PRESENTADO'),
@@ -183,7 +183,7 @@ INSERT INTO SesionesEntreno (id_socio, id_empleado, fecha, hora_inicio, duracion
 (3,  7, '2026-11-10', '17:30:00', 60, 'CANCELADA'),
 (11, 5, '2026-11-10', '12:00:00', 60, 'REALIZADA'),
 (3,  7, '2026-11-17', '17:30:00', 60, 'REALIZADA'),
-(7,  7, '2026-11-17', '18:30:00', 60, 'REALIZADA'),      -- empieza justo al acabar la anterior (sin solape)
+(7,  7, '2026-11-17', '18:30:00', 60, 'REALIZADA'),
 (2,  7, '2026-12-17', '20:00:00', 60, 'PENDIENTE'),
 (1,  5, '2026-12-18', '10:00:00', 60, 'PENDIENTE'),
 (7,  5, '2026-12-19', '12:00:00', 60, 'PENDIENTE'),
