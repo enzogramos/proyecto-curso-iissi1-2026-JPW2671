@@ -293,3 +293,75 @@ BEGIN
 END //
 
 DELIMITER ;
+
+-- =====================================================================
+-- FUNC-01: fn_saldo_sesiones_socio
+-- =====================================================================
+-- SELECT fn_saldo_sesiones_socio('28451736T') AS saldo_socio_1;          -- Esperado: 11
+-- =====================================================================
+-- FUNC-02: fn_calcular_precio_final (producto 4: proteina whey, 34.90 EUR)
+-- =====================================================================
+-- SELECT fn_calcular_precio_final('28451736T', 4, 2) AS precio_ultimate_pagado;   -- Esperado: 59.33
+-- =====================================================================
+-- FUNC-03: fn_plazas_disponibles_clase
+-- =====================================================================
+-- SELECT fn_plazas_disponibles_clase(7) AS plazas_clase_7;     -- Esperado: 15
+-- =====================================================================
+-- FUNC-04: fn_reservas_semanales_socio
+-- =====================================================================
+-- SELECT fn_reservas_semanales_socio('28451736T', '2026-12-16') AS reservas_socio_1_semana_16dic;  -- Esperado: 3
+-- =====================================================================
+-- FUNC-05: fn_puede_dispensar_bebida (usa NOW(); el reloj del servidor
+--          debe ser posterior al 14/12/2026, ultimo dato del poblado)
+-- =====================================================================
+-- Socio 11: ULTIMATE + PAGADO + ACTIVO, ultima bebida el 08/12 -> puede
+-- SELECT fn_puede_dispensar_bebida('38745219V') AS puede_socio_11;          -- Esperado: 1
+-- =====================================================================
+-- PROC-01: sp_registrar_socio_con_subscripcion
+-- =====================================================================
+-- CALL sp_registrar_socio_con_subscripcion(
+--     '12345678Z', 'Raúl', 'Pérez Mora', '1996-08-19',
+--     'raul.perez@example.com', '600111013', 'ULTIMATE'
+-- );
+-- 
+-- SELECT s.id, s.dni, s.nombre, s.estado, s.saldo_sesiones, sc.tipo_plan, sc.fecha_alta, sc.fecha_prox_renov, sc.estado_pago
+-- FROM Socios s
+-- JOIN Subscripciones sc ON sc.id_socio = s.id
+-- WHERE s.dni = '12345678Z';
+-- =====================================================================
+-- PROC-02: sp_comprar_bono (socio 3: 2 sesiones de saldo)
+-- =====================================================================
+-- SELECT fn_saldo_sesiones_socio('77412563Z') AS saldo_antes;     -- Esperado: 2
+-- CALL sp_comprar_bono('77412563Z', 5, 65.00);
+-- SELECT fn_saldo_sesiones_socio('77412563Z') AS saldo_despues;   -- Esperado: 7
+-- SELECT * FROM Bonos WHERE id_socio = 3 ORDER BY id DESC LIMIT 1;
+-- =====================================================================
+-- PROC-03: sp_validar_acceso_torno
+-- =====================================================================
+-- CALL sp_validar_acceso_torno('28451736T', 'QR-0001-PRUEBA01'); -- Permitido
+-- CALL sp_validar_acceso_torno('25369874T', 'QR-0008-PRUEBA02'); -- Denegado
+-- SELECT * FROM Accesos ORDER BY fecha_hora DESC LIMIT 2;
+-- =====================================================================
+-- PROC-04: sp_cancelar_sesion_entreno
+-- Sesion pendiente del socio 1 (entrenador 5, 18/12/2026 a las 10:00)
+-- =====================================================================
+-- SET @id_sesion = (SELECT id FROM SesionesEntreno
+--                   WHERE id_socio = 1 AND fecha = '2026-12-18' AND hora_inicio = '10:00:00');
+-- SELECT fn_saldo_sesiones_socio('28451736T') AS saldo_antes;     -- Esperado: 11
+-- CALL sp_cancelar_sesion_entreno(@id_sesion);
+-- SELECT fn_saldo_sesiones_socio('28451736T') AS saldo_despues;   -- Esperado: 12
+-- 
+-- SELECT id, id_socio, fecha, hora_inicio, estado_cita FROM SesionesEntreno WHERE id = @id_sesion;
+-- =====================================================================
+-- PROC-05: sp_renovar_subscripcion (socio 8: SUSPENDIDO + VENCIDO)
+-- =====================================================================
+-- SELECT s.estado, sc.estado_pago, sc.fecha_prox_renov
+-- FROM Socios s JOIN Subscripciones sc ON sc.id_socio = s.id
+-- WHERE s.dni = '25369874T';
+-- CALL sp_renovar_subscripcion('25369874T');
+-- SELECT s.estado, sc.estado_pago, sc.fecha_prox_renov
+-- FROM Socios s JOIN Subscripciones sc ON sc.id_socio = s.id
+-- WHERE s.dni = '25369874T';                                      
+-- 
+-- CALL sp_validar_acceso_torno('25369874T', 'QR-0008-PRUEBA03');
+-- SELECT * FROM Accesos ORDER BY id DESC LIMIT 1;
