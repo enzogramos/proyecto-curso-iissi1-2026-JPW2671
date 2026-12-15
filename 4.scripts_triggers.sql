@@ -2,7 +2,7 @@
 -- Script de triggers de FitUS
 -- =====================================================================
 
--- TRIG-01: Verifica que el socio esté activo y limita a 2 reservas semanales activas a los socios con Plan Básico (R.N.01).
+-- TRIG-01: Verifica que el socio esté activo y limita a 2 reservas semanales a los socios con Plan Básico (R.N.01).
 DELIMITER //
 CREATE OR REPLACE TRIGGER trg_limite_reservas_semanales BEFORE INSERT ON Reservas
 FOR EACH ROW
